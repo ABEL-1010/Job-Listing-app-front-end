@@ -103,18 +103,13 @@ export default function Home() {
   return (
     <div className="relative isolate">
       {/* ---- Hero (full-bleed dark) ---- */}
-      <section className="relative -mt-16 overflow-hidden bg-[#2B1B4D] text-white">
+      <section className="relative -mt-16 overflow-hidden bg-linear-to-b from-violet-100 via-purple-50 to-background text-foreground dark:from-[#2B1B4D] dark:via-[#211640] dark:to-background">
         {/* Soft purple glows for depth (no background image) */}
         <div aria-hidden className="pointer-events-none absolute inset-0">
-          <div className="absolute -left-40 -top-40 h-[520px] w-[520px] rounded-full bg-violet-500/25 blur-3xl" />
-          <div className="absolute -right-32 top-0 h-[440px] w-[440px] rounded-full bg-fuchsia-500/15 blur-3xl" />
-          <div className="absolute bottom-0 left-1/3 h-[360px] w-[360px] rounded-full bg-indigo-400/10 blur-3xl" />
+          <div className="absolute -left-40 -top-40 h-[520px] w-[520px] rounded-full bg-violet-400/20 blur-3xl dark:bg-violet-500/25" />
+          <div className="absolute -right-32 top-0 h-[440px] w-[440px] rounded-full bg-fuchsia-400/15 blur-3xl dark:bg-fuchsia-500/15" />
+          <div className="absolute bottom-0 left-1/3 h-[360px] w-[360px] rounded-full bg-indigo-300/10 blur-3xl dark:bg-indigo-400/10" />
         </div>
-        {/* Legibility overlay */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0 bg-linear-to-b from-[#181030]/70 via-[#181030]/40 to-[#181030]/80"
-        />
 
         {/* Floating portraits instead of a background illustration */}
         {HERO_PEOPLE.map((p) => (
@@ -148,7 +143,7 @@ export default function Home() {
 
         {/* Copy */}
         <div className="relative z-10 mx-auto flex min-h-160 max-w-3xl flex-col items-center justify-center px-4 pb-24 pt-32 text-center sm:px-6">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/35 bg-white/15 px-3 py-1 text-sm font-medium text-amber-200 backdrop-blur">
+          <span className="inline-flex items-center gap-2 rounded-full border border-amber-400/40 bg-amber-400/10 px-3 py-1 text-sm font-medium text-amber-700 backdrop-blur dark:border-white/35 dark:bg-white/15 dark:text-amber-200">
             <Sparkles className="h-4 w-4" />
             Trusted by 3M+ professionals
           </span>
@@ -156,7 +151,7 @@ export default function Home() {
           <h1 className="mt-6 text-4xl font-semibold tracking-tight sm:text-6xl">
             Careers built on real opportunity
           </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-lg text-white/80">
+          <p className="mx-auto mt-5 max-w-2xl text-lg text-muted-foreground">
             Get accurate job matches, learning pathways and career advice — for
             free. Join millions building their future on JobBoard.
           </p>
@@ -201,7 +196,7 @@ export default function Home() {
             </a>
           </div>
 
-          <p className="mt-3 text-sm text-white/70">
+          <p className="mt-3 text-sm text-muted-foreground">
             {jobs.length} open jobs to browse · No account needed
           </p>
 
@@ -211,7 +206,7 @@ export default function Home() {
               <Link
                 key={cat}
                 href="#latest-jobs"
-                className="rounded-full border border-white/25 bg-white/10 px-4 py-2 text-sm text-white backdrop-blur transition-colors hover:border-amber-200 hover:text-amber-200"
+                className="rounded-full border border-black/10 bg-black/4 px-4 py-2 text-sm text-foreground backdrop-blur transition-colors hover:border-primary hover:text-primary dark:border-white/25 dark:bg-white/10 dark:text-white dark:hover:border-amber-200 dark:hover:text-amber-200"
               >
                 {cat}
               </Link>

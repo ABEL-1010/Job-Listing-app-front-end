@@ -38,21 +38,21 @@
   --radius: 0.625rem;
 }
 
-/* ---- Dark theme ---- */
+/* ---- Dark theme (purple, matching the landing hero) ---- */
 .dark {
-  --background: #0a0a0a;
-  --foreground: #ededed;
+  --background: #181030; /* deep purple — same family as the hero */
+  --foreground: #efeafd;
 
-  --card: #131316;
-  --card-foreground: #ededed;
+  --card: #241a45;
+  --card-foreground: #efeafd;
 
-  --muted: #1f1f23;
-  --muted-foreground: #a1a1aa; /* zinc-400 */
+  --muted: #241a45;
+  --muted-foreground: #b9aee0; /* soft lavender-gray */
 
-  --secondary: #26262b;
-  --secondary-foreground: #ededed;
+  --secondary: #2c2158;
+  --secondary-foreground: #efeafd;
 
-  --primary: #8b5cf6; /* violet-500 — brighter on dark */
+  --primary: #8b5cf6; /* violet-500 */
   --primary-hover: #a78bfa; /* violet-400 */
   --primary-foreground: #ffffff;
 
@@ -63,8 +63,8 @@
   --destructive: #ef4444;
   --destructive-foreground: #ffffff;
 
-  --border: #2a2a30;
-  --input: #2a2a30;
+  --border: #34285f; /* purple-tinted border */
+  --input: #34285f;
   --ring: #8b5cf6;
 }
 

@@ -32,9 +32,7 @@ export default function SiteHeader() {
       <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
         <Link
           href="/"
-          className={`flex items-center gap-2 font-semibold tracking-tight ${
-            overlay ? "text-white" : ""
-          }`}
+          className="flex items-center gap-2 font-semibold tracking-tight text-foreground"
         >
           <span
             aria-hidden
@@ -48,11 +46,7 @@ export default function SiteHeader() {
         <nav className="flex items-center gap-2 sm:gap-3">
           <Link
             href="/"
-            className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
-              overlay
-                ? "text-white/80 hover:text-white"
-                : "text-muted-foreground hover:text-foreground"
-            }`}
+            className="rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
           >
             Browse
           </Link>
@@ -62,7 +56,7 @@ export default function SiteHeader() {
           >
             Post a job
           </Link>
-          <ThemeToggle overlay={overlay} />
+          <ThemeToggle />
         </nav>
       </div>
     </header>
