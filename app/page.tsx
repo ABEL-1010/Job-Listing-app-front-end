@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import {
   Search,
   MapPin,
@@ -13,6 +14,39 @@ import {
 import { getJobs, getCompanies, CATEGORIES } from "@/app/lib/jobs";
 import JobCard from "@/app/components/JobCard";
 import SiteFooter from "@/app/components/SiteFooter";
+
+// Floating portraits shown in the hero (from /public). Named ones get a caption
+// pill; the others are decorative. Positioned only on large screens.
+const HERO_PEOPLE = [
+  {
+    src: "/rolf-schmied.jpg",
+    name: "Rolf Schmied",
+    title: "CEO",
+    size: 116,
+    position: "left-[4%] top-[22%]",
+  },
+  {
+    src: "/jhoshen-moninger.jpg",
+    name: "Dr. Jhoshen Moninger",
+    title: "Hiring Lead",
+    size: 104,
+    position: "right-[5%] top-[17%]",
+  },
+  {
+    src: "/ceo-dr.png",
+    name: "",
+    title: "",
+    size: 84,
+    position: "left-[13%] bottom-[15%]",
+  },
+  {
+    src: "/ava.png",
+    name: "",
+    title: "",
+    size: 128,
+    position: "right-[11%] bottom-[12%]",
+  },
+];
 
 const FEATURES = [
   {
@@ -68,81 +102,116 @@ export default function Home() {
 
   return (
     <div className="relative isolate">
-      {/* Amber wash at the top that fades into the page background toward the bottom */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-190 bg-linear-to-b from-amber-200 via-amber-100/50 to-transparent dark:from-amber-500/20 dark:via-amber-500/6 dark:to-transparent"
-      />
-
-      {/* ---- Hero ---- */}
-      <section className="mx-auto max-w-4xl px-4 pb-14 pt-16 text-center sm:px-6 sm:pt-24">
-        <span className="inline-flex items-center gap-2 rounded-full border border-amber-300/60 bg-amber-100/60 px-3 py-1 text-sm font-medium text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-200">
-          <Sparkles className="h-4 w-4" />
-          Trusted by 3M+ professionals
-        </span>
-
-        <h1 className="mt-6 text-4xl font-semibold tracking-tight sm:text-6xl">
-          Find your dream job
-        </h1>
-        <p className="mx-auto mt-5 max-w-2xl text-lg text-muted-foreground">
-          Built for job seekers. Trusted by career builders and employers. Get
-          accurate job matches, learning pathways and career advice — for free.
-        </p>
-
-        {/* Search bar */}
-        <div className="mx-auto mt-8 flex max-w-2xl flex-col gap-2 rounded-2xl border border-border bg-card p-2 shadow-sm sm:flex-row sm:items-center sm:rounded-full">
-          <div className="relative flex-1">
-            <Search
-              aria-hidden
-              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
-            />
-            <input
-              type="search"
-              placeholder="Job title, company, or skill"
-              aria-label="Search jobs"
-              className="w-full rounded-full bg-transparent py-2.5 pl-10 pr-4 text-sm outline-none"
-            />
-          </div>
-          <div className="relative sm:w-52">
-            <MapPin
-              aria-hidden
-              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
-            />
-            <select
-              aria-label="Location"
-              defaultValue="All locations"
-              className="w-full appearance-none rounded-full bg-transparent py-2.5 pl-10 pr-8 text-sm outline-none"
-            >
-              {locations.map((loc) => (
-                <option key={loc} value={loc}>
-                  {loc}
-                </option>
-              ))}
-            </select>
-          </div>
-          <a
-            href="#latest-jobs"
-            className="inline-flex items-center justify-center gap-1 rounded-full bg-primary px-6 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover"
-          >
-            Find jobs
-          </a>
+      {/* ---- Hero (full-bleed dark) ---- */}
+      <section className="relative -mt-16 overflow-hidden bg-[#2B1B4D] text-white">
+        {/* Soft purple glows for depth (no background image) */}
+        <div aria-hidden className="pointer-events-none absolute inset-0">
+          <div className="absolute -left-40 -top-40 h-[520px] w-[520px] rounded-full bg-violet-500/25 blur-3xl" />
+          <div className="absolute -right-32 top-0 h-[440px] w-[440px] rounded-full bg-fuchsia-500/15 blur-3xl" />
+          <div className="absolute bottom-0 left-1/3 h-[360px] w-[360px] rounded-full bg-indigo-400/10 blur-3xl" />
         </div>
+        {/* Legibility overlay */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-linear-to-b from-[#181030]/70 via-[#181030]/40 to-[#181030]/80"
+        />
 
-        <p className="mt-3 text-sm text-muted-foreground">
-          {jobs.length} open jobs to browse
-        </p>
+        {/* Floating portraits instead of a background illustration */}
+        {HERO_PEOPLE.map((p) => (
+          <div
+            key={p.src}
+            className={`pointer-events-none absolute hidden lg:block ${p.position}`}
+          >
+            <div className="relative">
+              <div
+                className="overflow-hidden rounded-full border-4 border-white/90 shadow-2xl shadow-black/40"
+                style={{ width: p.size, height: p.size }}
+              >
+                <Image
+                  src={p.src}
+                  alt={p.name || "JobBoard member"}
+                  width={p.size}
+                  height={p.size}
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              {p.name && (
+                <div className="absolute -bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-white px-3 py-1 text-xs font-semibold text-zinc-900 shadow-lg">
+                  <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                  {p.name}
+                  <span className="font-normal text-zinc-500">· {p.title}</span>
+                </div>
+              )}
+            </div>
+          </div>
+        ))}
 
-        {/* Popular searches */}
-        <div className="mt-8">
-          <p className="text-sm font-medium text-muted-foreground">
-            Popular searches
+        {/* Copy */}
+        <div className="relative z-10 mx-auto flex min-h-160 max-w-3xl flex-col items-center justify-center px-4 pb-24 pt-32 text-center sm:px-6">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/35 bg-white/15 px-3 py-1 text-sm font-medium text-amber-200 backdrop-blur">
+            <Sparkles className="h-4 w-4" />
+            Trusted by 3M+ professionals
+          </span>
+
+          <h1 className="mt-6 text-4xl font-semibold tracking-tight sm:text-6xl">
+            Careers built on real opportunity
+          </h1>
+          <p className="mx-auto mt-5 max-w-2xl text-lg text-white/80">
+            Get accurate job matches, learning pathways and career advice — for
+            free. Join millions building their future on JobBoard.
           </p>
-          <div className="mt-3 flex flex-wrap justify-center gap-2">
-            {CATEGORIES.map((cat) => (
+
+          {/* Search bar */}
+          <div className="mx-auto mt-8 flex w-full max-w-2xl flex-col gap-2 rounded-2xl bg-white p-2 text-zinc-900 shadow-2xl shadow-black/20 sm:flex-row sm:items-center sm:rounded-full">
+            <div className="relative flex-1">
+              <Search
+                aria-hidden
+                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400"
+              />
+              <input
+                type="search"
+                placeholder="Job title, company, or skill"
+                aria-label="Search jobs"
+                className="w-full rounded-full bg-transparent py-2.5 pl-10 pr-4 text-sm text-zinc-900 outline-none placeholder:text-zinc-400"
+              />
+            </div>
+            <div className="hidden h-6 w-px bg-zinc-200 sm:block" />
+            <div className="relative sm:w-52">
+              <MapPin
+                aria-hidden
+                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400"
+              />
+              <select
+                aria-label="Location"
+                defaultValue="All locations"
+                className="w-full appearance-none rounded-full bg-transparent py-2.5 pl-10 pr-8 text-sm text-zinc-900 outline-none"
+              >
+                {locations.map((loc) => (
+                  <option key={loc} value={loc}>
+                    {loc}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <a
+              href="#latest-jobs"
+              className="inline-flex items-center justify-center gap-1 rounded-full bg-primary px-6 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover"
+            >
+              Find jobs
+            </a>
+          </div>
+
+          <p className="mt-3 text-sm text-white/70">
+            {jobs.length} open jobs to browse · No account needed
+          </p>
+
+          {/* Popular searches (glass chips) */}
+          <div className="mt-6 flex flex-wrap justify-center gap-2">
+            {CATEGORIES.slice(0, 4).map((cat) => (
               <Link
                 key={cat}
                 href="#latest-jobs"
-                className="rounded-full border border-border bg-background/60 px-3 py-1.5 text-sm text-foreground transition-colors hover:border-primary hover:text-primary"
+                className="rounded-full border border-white/25 bg-white/10 px-4 py-2 text-sm text-white backdrop-blur transition-colors hover:border-amber-200 hover:text-amber-200"
               >
                 {cat}
               </Link>
