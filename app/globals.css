@@ -1,55 +1,87 @@
 @import "tailwindcss";
 
-/* Drive dark mode off <html data-theme="dark"> instead of the OS media query,
-   so the theme toggle can override it. */
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+/* Dark mode is driven by the `.dark` class on <html>, applied by next-themes
+   (attribute="class"). Mirrors the ptgr-front-end setup. */
+@custom-variant dark (&:is(.dark *));
 
 /* ---- Light theme (default) ---- */
-:root,
-[data-theme="light"] {
+:root {
   --background: #ffffff;
   --foreground: #171717;
-  --card: #ffffff;
-  --border: rgba(0, 0, 0, 0.09);
-  --muted: #52525b; /* zinc-600 */
 
-  /* Primary = purple, used for primary buttons */
+  --card: #ffffff;
+  --card-foreground: #171717;
+
+  --muted: #f4f4f5; /* zinc-100 — muted surfaces */
+  --muted-foreground: #52525b; /* zinc-600 — muted text */
+
+  --secondary: #f4f4f5;
+  --secondary-foreground: #171717;
+
+  /* Primary = purple (primary buttons, links, focus ring) */
   --primary: #7c3aed; /* violet-600 */
   --primary-hover: #6d28d9; /* violet-700 */
   --primary-foreground: #ffffff;
 
-  /* Accent = amber, used for accent buttons/highlights */
+  /* Accent = amber (accent buttons, active chips, highlights) */
   --accent: #f59e0b; /* amber-500 */
   --accent-hover: #d97706; /* amber-600 */
   --accent-foreground: #1c1917; /* near-black */
+
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+
+  --border: #e4e4e7; /* zinc-200 */
+  --input: #e4e4e7;
+  --ring: #7c3aed;
+
+  --radius: 0.625rem;
 }
 
 /* ---- Dark theme ---- */
-[data-theme="dark"] {
+.dark {
   --background: #0a0a0a;
   --foreground: #ededed;
-  --card: #131316;
-  --border: rgba(255, 255, 255, 0.12);
-  --muted: #a1a1aa; /* zinc-400 */
 
-  --primary: #8b5cf6; /* violet-500 — a touch brighter on dark */
+  --card: #131316;
+  --card-foreground: #ededed;
+
+  --muted: #1f1f23;
+  --muted-foreground: #a1a1aa; /* zinc-400 */
+
+  --secondary: #26262b;
+  --secondary-foreground: #ededed;
+
+  --primary: #8b5cf6; /* violet-500 — brighter on dark */
   --primary-hover: #a78bfa; /* violet-400 */
   --primary-foreground: #ffffff;
 
   --accent: #fbbf24; /* amber-400 */
   --accent-hover: #f59e0b; /* amber-500 */
   --accent-foreground: #1c1917;
+
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+
+  --border: #2a2a30;
+  --input: #2a2a30;
+  --ring: #8b5cf6;
 }
 
-/* Expose the tokens to Tailwind as utilities:
-   bg-primary, text-primary-foreground, hover:bg-primary-hover,
-   bg-accent, text-accent-foreground, bg-card, border-border, text-muted, … */
+/* Expose tokens to Tailwind as utilities: bg-primary, text-muted-foreground,
+   border-border, bg-card, hover:bg-primary-hover, ring-ring, etc. */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
   --color-card: var(--card);
-  --color-border: var(--border);
+  --color-card-foreground: var(--card-foreground);
+
   --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
 
   --color-primary: var(--primary);
   --color-primary-hover: var(--primary-hover);
@@ -59,12 +91,28 @@
   --color-accent-hover: var(--accent-hover);
   --color-accent-foreground: var(--accent-foreground);
 
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  }
 }
