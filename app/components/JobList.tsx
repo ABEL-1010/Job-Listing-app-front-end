@@ -57,8 +57,8 @@ export default function JobList({ jobs }: { jobs: Job[] }) {
             onClick={() => setType(f)}
             className={`rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${
               type === f
-                ? "bg-foreground text-background"
-                : "bg-black/[.04] text-zinc-600 hover:bg-black/[.08] dark:bg-white/[.06] dark:text-zinc-300 dark:hover:bg-white/[.1]"
+                ? "bg-accent text-accent-foreground"
+                : "bg-black/5 text-muted hover:bg-black/8 dark:bg-white/6 dark:hover:bg-white/10"
             }`}
           >
             {f}
@@ -77,7 +77,7 @@ export default function JobList({ jobs }: { jobs: Job[] }) {
           ))}
         </div>
       ) : (
-        <div className="mt-3 rounded-xl border border-dashed border-black/[.12] p-10 text-center dark:border-white/[.15]">
+        <div className="mt-3 rounded-xl border border-dashed border-border p-10 text-center">
           <p className="text-sm text-zinc-500">
             No jobs match your search. Try a different keyword or filter.
           </p>
