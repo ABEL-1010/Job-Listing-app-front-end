@@ -10,7 +10,7 @@ export default function Home() {
         <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
           Find your next role
         </h1>
-        <p className="mx-auto mt-3 max-w-xl text-base text-zinc-600 dark:text-zinc-400">
+        <p className="mx-auto mt-3 max-w-xl text-base text-muted-foreground">
           Browse {jobs.length} open positions from teams hiring right now.
         </p>
       </section>
