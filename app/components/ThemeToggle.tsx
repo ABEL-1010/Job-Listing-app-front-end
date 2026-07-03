@@ -5,7 +5,7 @@ import { useTheme } from "next-themes";
 import { useMounted } from "@/hooks/use-mounted";
 
 /** Light/dark toggle backed by next-themes. */
-export default function ThemeToggle() {
+export default function ThemeToggle({ overlay = false }: { overlay?: boolean }) {
   const { resolvedTheme, setTheme } = useTheme();
   const mounted = useMounted();
   const isDark = mounted && resolvedTheme === "dark";
@@ -16,7 +16,11 @@ export default function ThemeToggle() {
       aria-label="Toggle theme"
       title="Toggle theme"
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="grid h-9 w-9 place-items-center rounded-full border border-border text-foreground/80 transition-colors hover:bg-foreground/5 hover:text-foreground"
+      className={`grid h-9 w-9 place-items-center rounded-full border transition-colors ${
+        overlay
+          ? "border-white/30 text-white/80 hover:bg-white/10 hover:text-white"
+          : "border-border text-foreground/80 hover:bg-foreground/5 hover:text-foreground"
+      }`}
     >
       {/* Render a stable placeholder until mounted to avoid hydration mismatch */}
       {!mounted ? (
