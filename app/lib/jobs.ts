@@ -112,6 +112,42 @@ export function getJobs(): Job[] {
   );
 }
 
+export interface Company {
+  name: string;
+  location: string;
+  industry: string; // derived from the first tag of the company's newest job
+  openings: number;
+}
+
+/** Unique companies with an opening count, for the "Companies hiring now" grid. */
+export function getCompanies(): Company[] {
+  const byName = new Map<string, Company>();
+  for (const job of getJobs()) {
+    const existing = byName.get(job.company);
+    if (existing) {
+      existing.openings += 1;
+    } else {
+      byName.set(job.company, {
+        name: job.company,
+        location: job.location,
+        industry: job.tags[0] ?? job.type,
+        openings: 1,
+      });
+    }
+  }
+  return [...byName.values()];
+}
+
+/** Popular category filters shown on the landing page. */
+export const CATEGORIES = [
+  "Software Development",
+  "Design & Product",
+  "Sales & Marketing",
+  "Finance & Accounting",
+  "Data & Analytics",
+  "Operations & Management",
+] as const;
+
 export function getJob(id: string): Job | undefined {
   return jobs.find((job) => job.id === id);
 }
