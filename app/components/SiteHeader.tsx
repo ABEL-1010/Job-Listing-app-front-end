@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Briefcase } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
 
 export default function SiteHeader() {
@@ -10,7 +11,7 @@ export default function SiteHeader() {
             aria-hidden
             className="grid h-8 w-8 place-items-center rounded-lg bg-primary text-primary-foreground"
           >
-            J
+            <Briefcase className="h-4.5 w-4.5" />
           </span>
           <span className="text-lg">JobBoard</span>
         </Link>

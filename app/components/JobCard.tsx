@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MapPin, Globe, Banknote } from "lucide-react";
 import { type Job, formatSalary, relativeTime } from "@/app/lib/jobs";
 
 const typeStyles: Record<Job["type"], string> = {
@@ -37,19 +38,19 @@ export default function JobCard({ job }: { job: Job }) {
       </div>
 
       <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
-        <span className="inline-flex items-center gap-1">
-          <span aria-hidden>📍</span>
+        <span className="inline-flex items-center gap-1.5">
+          <MapPin className="h-4 w-4 shrink-0" aria-hidden />
           {job.location}
         </span>
         {job.remote && (
-          <span className="inline-flex items-center gap-1">
-            <span aria-hidden>🌐</span>
+          <span className="inline-flex items-center gap-1.5">
+            <Globe className="h-4 w-4 shrink-0" aria-hidden />
             Remote
           </span>
         )}
         {salary && (
-          <span className="inline-flex items-center gap-1 font-medium text-foreground">
-            <span aria-hidden>💰</span>
+          <span className="inline-flex items-center gap-1.5 font-medium text-foreground">
+            <Banknote className="h-4 w-4 shrink-0" aria-hidden />
             {salary}
           </span>
         )}
