@@ -45,7 +45,7 @@ export default function JobList({ jobs }: { jobs: Job[] }) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search title, company, location, or skill…"
-            className="w-full rounded-full border border-black/[.12] bg-white py-2.5 pl-10 pr-4 text-sm outline-none transition-colors focus:border-foreground dark:border-white/[.15] dark:bg-white/[.03]"
+            className="w-full rounded-full border border-border bg-card py-2.5 pl-10 pr-4 text-sm outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/30"
           />
         </div>
       </div>
