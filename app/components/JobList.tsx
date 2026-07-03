@@ -58,7 +58,7 @@ export default function JobList({ jobs }: { jobs: Job[] }) {
             className={`rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${
               type === f
                 ? "bg-accent text-accent-foreground"
-                : "bg-black/5 text-muted hover:bg-black/8 dark:bg-white/6 dark:hover:bg-white/10"
+                : "bg-secondary text-muted-foreground hover:text-foreground"
             }`}
           >
             {f}
@@ -66,7 +66,7 @@ export default function JobList({ jobs }: { jobs: Job[] }) {
         ))}
       </div>
 
-      <p className="mt-5 text-sm text-zinc-500">
+      <p className="mt-5 text-sm text-muted-foreground">
         {filtered.length} {filtered.length === 1 ? "job" : "jobs"}
       </p>
 
@@ -78,7 +78,7 @@ export default function JobList({ jobs }: { jobs: Job[] }) {
         </div>
       ) : (
         <div className="mt-3 rounded-xl border border-dashed border-border p-10 text-center">
-          <p className="text-sm text-zinc-500">
+          <p className="text-sm text-muted-foreground">
             No jobs match your search. Try a different keyword or filter.
           </p>
         </div>

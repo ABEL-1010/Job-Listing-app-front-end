@@ -18,14 +18,14 @@ export default function JobCard({ job }: { job: Job }) {
   return (
     <Link
       href={`/jobs/${job.id}`}
-      className="group block rounded-xl border border-black/[.08] bg-white p-5 transition-all hover:border-black/20 hover:shadow-sm dark:border-white/[.12] dark:bg-white/[.02] dark:hover:border-white/25"
+      className="group block rounded-xl border border-border bg-card p-5 transition-all hover:border-foreground/20 hover:shadow-sm"
     >
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
           <h3 className="truncate text-lg font-semibold tracking-tight text-foreground group-hover:underline">
             {job.title}
           </h3>
-          <p className="mt-0.5 text-sm text-zinc-600 dark:text-zinc-400">
+          <p className="mt-0.5 text-sm text-muted-foreground">
             {job.company}
           </p>
         </div>
@@ -36,7 +36,7 @@ export default function JobCard({ job }: { job: Job }) {
         </span>
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-zinc-600 dark:text-zinc-400">
+      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
         <span className="inline-flex items-center gap-1">
           <span aria-hidden>📍</span>
           {job.location}
@@ -55,7 +55,7 @@ export default function JobCard({ job }: { job: Job }) {
         )}
       </div>
 
-      <p className="mt-3 line-clamp-2 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
+      <p className="mt-3 line-clamp-2 text-sm leading-6 text-muted-foreground">
         {job.description}
       </p>
 
@@ -64,13 +64,13 @@ export default function JobCard({ job }: { job: Job }) {
           {job.tags.map((tag) => (
             <span
               key={tag}
-              className="rounded-md bg-black/[.04] px-2 py-0.5 text-xs text-zinc-700 dark:bg-white/[.06] dark:text-zinc-300"
+              className="rounded-md bg-secondary px-2 py-0.5 text-xs text-muted-foreground"
             >
               {tag}
             </span>
           ))}
         </div>
-        <span className="shrink-0 text-xs text-zinc-500">
+        <span className="shrink-0 text-xs text-muted-foreground">
           {relativeTime(job.postedAt)}
         </span>
       </div>
