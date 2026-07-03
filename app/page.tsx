@@ -71,7 +71,7 @@ export default function Home() {
       {/* Amber wash at the top that fades into the page background toward the bottom */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[760px] bg-gradient-to-b from-amber-200 via-amber-100/50 to-transparent dark:from-amber-500/20 dark:via-amber-500/[.06] dark:to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-190 bg-linear-to-b from-amber-200 via-amber-100/50 to-transparent dark:from-amber-500/20 dark:via-amber-500/6 dark:to-transparent"
       />
 
       {/* ---- Hero ---- */}

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Briefcase, Linkedin, Twitter, Instagram, Github } from "lucide-react";
+import { Briefcase, AtSign, Mail, MessageCircle, Rss } from "lucide-react";
 
 const columns = [
   {
@@ -17,10 +17,10 @@ const columns = [
 ];
 
 const socials = [
-  { Icon: Linkedin, label: "LinkedIn" },
-  { Icon: Twitter, label: "Twitter" },
-  { Icon: Instagram, label: "Instagram" },
-  { Icon: Github, label: "GitHub" },
+  { Icon: AtSign, label: "Follow us" },
+  { Icon: MessageCircle, label: "Community" },
+  { Icon: Rss, label: "Blog" },
+  { Icon: Mail, label: "Email us" },
 ];
 
 export default function SiteFooter() {
