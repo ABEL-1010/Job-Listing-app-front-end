@@ -188,12 +188,12 @@ export default function Home() {
                 ))}
               </select>
             </div>
-            <a
-              href="#latest-jobs"
+            <Link
+              href="/jobs"
               className="inline-flex items-center justify-center gap-1 rounded-full bg-primary px-6 py-2.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary-hover"
             >
               Find jobs
-            </a>
+            </Link>
           </div>
 
           <p className="mt-3 text-sm text-muted-foreground">
