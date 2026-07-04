@@ -205,7 +205,7 @@ export default function Home() {
             {CATEGORIES.slice(0, 4).map((cat) => (
               <Link
                 key={cat}
-                href="#latest-jobs"
+                href="/jobs"
                 className="rounded-full border border-black/10 bg-black/4 px-4 py-2 text-sm text-foreground backdrop-blur transition-colors hover:border-primary hover:text-primary dark:border-white/25 dark:bg-white/10 dark:text-white dark:hover:border-amber-200 dark:hover:text-amber-200"
               >
                 {cat}
@@ -230,7 +230,7 @@ export default function Home() {
             </p>
           </div>
           <Link
-            href="/"
+            href="/jobs"
             className="hidden shrink-0 items-center gap-1 text-sm font-medium text-primary hover:underline sm:inline-flex"
           >
             View all jobs <ArrowRight className="h-4 w-4" />
