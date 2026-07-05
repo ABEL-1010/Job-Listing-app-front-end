@@ -72,7 +72,7 @@ export default async function JobDetailPage({
         className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
       >
         <ArrowLeft className="h-4 w-4" />
-        Back to jobs
+        Back to jobs directory
       </Link>
 
       <div className="mt-6 grid gap-8 lg:grid-cols-3">
