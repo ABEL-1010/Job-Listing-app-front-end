@@ -218,7 +218,7 @@ export default function Home() {
       {/* ---- Latest jobs ---- */}
       <section
         id="latest-jobs"
-        className="mx-auto max-w-5xl scroll-mt-20 px-4 py-14 sm:px-6"
+        className="mx-auto max-w-5xl scroll-mt-20 px-4 py-8 sm:px-6"
       >
         <div className="flex items-end justify-between gap-4">
           <div>
@@ -283,7 +283,7 @@ export default function Home() {
             opportunities worldwide.
           </p>
         </div>
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map(({ icon: Icon, title, desc }) => (
             <div key={title} className="rounded-xl border border-border bg-card p-5">
               <span className="grid h-10 w-10 place-items-center rounded-lg bg-accent/15 text-accent-foreground dark:text-accent">
@@ -306,7 +306,7 @@ export default function Home() {
             Inspiring stories from JobBoard users.
           </p>
         </div>
-        <div className="mt-8 grid gap-4 sm:grid-cols-2">
+        <div className="mt-6 grid gap-4 sm:grid-cols-2">
           {TESTIMONIALS.map((t) => (
             <figure
               key={t.name}
@@ -334,7 +334,7 @@ export default function Home() {
 
       {/* ---- CTA ---- */}
       <section className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
-        <div className="rounded-3xl bg-primary px-6 py-14 text-center text-primary-foreground">
+        <div className="rounded-3xl bg-primary px-6 py-10 text-center text-primary-foreground">
           <h2 className="mx-auto max-w-2xl text-2xl font-semibold tracking-tight sm:text-3xl">
             Join 3M+ professionals and find the job that&apos;s made for you
           </h2>
