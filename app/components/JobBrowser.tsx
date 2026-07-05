@@ -198,7 +198,7 @@ export default function JobBrowser({
           ) : (
             <div className="mt-4 rounded-xl border border-dashed border-border p-10 text-center">
               <p className="text-sm text-muted-foreground">
-                No jobs match your filters. Try broadening your search.
+                No jobs match your filters. Try on broadning your search.
               </p>
             </div>
           )}
