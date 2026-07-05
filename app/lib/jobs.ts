@@ -63,7 +63,7 @@ export const jobs: Job[] = [
   },
   {
     id: "4",
-    title: "Marketing Intern",
+    title: "Marketing engineering intern",
     company: "Brightside",
     location: "New York, NY",
     remote: false,
