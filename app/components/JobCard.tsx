@@ -49,6 +49,7 @@ export default function JobCard({ job }: { job: Job }) {
         <p className="mt-2 truncate text-sm text-muted-foreground">
           {job.location}
           {job.remote && <> · Remote</>}
+          {` · ${job.level}`}
           {salary && (
             <>
               {" · "}

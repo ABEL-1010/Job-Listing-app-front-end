@@ -177,6 +177,10 @@ export default async function JobDetailPage({
                 <dd className="font-medium">{job.type}</dd>
               </div>
               <div className="flex items-center justify-between gap-4">
+                <dt className="text-muted-foreground">Experience</dt>
+                <dd className="font-medium">{job.level}</dd>
+              </div>
+              <div className="flex items-center justify-between gap-4">
                 <dt className="text-muted-foreground">Location</dt>
                 <dd className="font-medium">{job.location}</dd>
               </div>
