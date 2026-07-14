@@ -15,6 +15,7 @@ import {
   getJob,
   formatSalary,
   relativeTime,
+  parseDate,
   type Job,
 } from "@/app/lib/jobs";
 
@@ -47,7 +48,7 @@ export async function generateMetadata({
 }
 
 function fullDate(iso: string) {
-  return new Date(iso).toLocaleDateString("en-US", {
+  return parseDate(iso).toLocaleDateString("en-US", {
     year: "numeric",
     month: "long",
     day: "numeric",

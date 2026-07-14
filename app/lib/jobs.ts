@@ -24,7 +24,10 @@ export interface Job {
 function daysAgo(n: number): string {
   const d = new Date();
   d.setDate(d.getDate() - n);
-  return d.toISOString().slice(0, 10);
+  // Build from local parts — toISOString() would shift to UTC and skew the date.
+  const month = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${d.getFullYear()}-${month}-${day}`;
 }
 
 export const jobs: Job[] = [
@@ -170,14 +173,23 @@ export function formatSalary(job: Job): string | null {
   return `${fmt(job.salaryMin)} – ${fmt(job.salaryMax)}${hourly ? "/hr" : "/yr"}`;
 }
 
-/** e.g. "2 days ago" */
+/** Parses a date-only string as *local* midnight (plain `new Date("2026-07-14")`
+ *  would parse as UTC and drift by the timezone offset). */
+export function parseDate(iso: string): Date {
+  return new Date(iso.includes("T") ? iso : `${iso}T00:00:00`);
+}
+
+/** e.g. "2 days ago" — compares local calendar days, so it never drifts. */
 export function relativeTime(iso: string): string {
-  const then = new Date(iso).getTime();
-  const days = Math.round((Date.now() - then) / (1000 * 60 * 60 * 24));
+  const startOfDay = (d: Date) =>
+    new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+  const days = Math.round(
+    (startOfDay(new Date()) - startOfDay(parseDate(iso))) / 86_400_000
+  );
   if (days <= 0) return "Today";
   if (days === 1) return "Yesterday";
   if (days < 7) return `${days} days ago`;
-  const weeks = Math.round(days / 7);
+  const weeks = Math.floor(days / 7);
   if (weeks === 1) return "1 week ago";
   return `${weeks} weeks ago`;
 }
