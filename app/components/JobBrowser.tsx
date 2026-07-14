@@ -2,11 +2,35 @@
 
 import { useMemo, useState } from "react";
 import { Search, MapPin, SlidersHorizontal, X } from "lucide-react";
-import { type Job, type JobType } from "@/app/lib/jobs";
+import {
+  type Job,
+  type JobType,
+  type ExperienceLevel,
+  annualSalary,
+  daysSince,
+} from "@/app/lib/jobs";
 import JobCard from "./JobCard";
 
 const TYPES: JobType[] = ["Full-time", "Part-time", "Contract", "Internship"];
+const LEVELS: ExperienceLevel[] = ["Junior", "Mid", "Senior"];
+
+const DATE_OPTIONS = [
+  { value: "any", label: "Any time" },
+  { value: "1", label: "Last 24 hours" },
+  { value: "7", label: "Last 7 days" },
+  { value: "30", label: "Last 30 days" },
+] as const;
+
+const SALARY_OPTIONS = [
+  { value: 0, label: "Any salary" },
+  { value: 50_000, label: "$50k+" },
+  { value: 100_000, label: "$100k+" },
+  { value: 150_000, label: "$150k+" },
+  { value: 200_000, label: "$200k+" },
+] as const;
+
 type Sort = "newest" | "salary";
+type DateFilter = (typeof DATE_OPTIONS)[number]["value"];
 
 export default function JobBrowser({
   jobs,
@@ -18,6 +42,9 @@ export default function JobBrowser({
   const [query, setQuery] = useState("");
   const [location, setLocation] = useState("All locations");
   const [types, setTypes] = useState<JobType[]>([]);
+  const [levels, setLevels] = useState<ExperienceLevel[]>([]);
+  const [datePosted, setDatePosted] = useState<DateFilter>("any");
+  const [minSalary, setMinSalary] = useState(0);
   const [remoteOnly, setRemoteOnly] = useState(false);
   const [sort, setSort] = useState<Sort>("newest");
 
@@ -26,28 +53,53 @@ export default function JobBrowser({
       prev.includes(t) ? prev.filter((x) => x !== t) : [...prev, t]
     );
 
+  const toggleLevel = (l: ExperienceLevel) =>
+    setLevels((prev) =>
+      prev.includes(l) ? prev.filter((x) => x !== l) : [...prev, l]
+    );
+
   const hasFilters =
     query.trim() !== "" ||
     location !== "All locations" ||
     types.length > 0 ||
+    levels.length > 0 ||
+    datePosted !== "any" ||
+    minSalary > 0 ||
     remoteOnly;
 
   const clearAll = () => {
     setQuery("");
     setLocation("All locations");
     setTypes([]);
+    setLevels([]);
+    setDatePosted("any");
+    setMinSalary(0);
     setRemoteOnly(false);
   };
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const salaryVal = (j: Job) => j.salaryMax ?? j.salaryMin ?? -1;
+    // Sort/compare on the annual-normalized figure so hourly contract rates
+    // don't rank below salaried roles.
+    const salaryVal = (j: Job) => annualSalary(j)?.max ?? -1;
+
     return jobs
       .filter((job) => {
         if (location !== "All locations" && job.location !== location)
           return false;
         if (types.length && !types.includes(job.type)) return false;
+        if (levels.length && !levels.includes(job.level)) return false;
         if (remoteOnly && !job.remote) return false;
+
+        if (datePosted !== "any" && daysSince(job.postedAt) > Number(datePosted))
+          return false;
+
+        if (minSalary > 0) {
+          // Undisclosed pay can't meet a minimum, so exclude it.
+          const pay = annualSalary(job);
+          if (!pay || pay.max < minSalary) return false;
+        }
+
         if (!q) return true;
         return (
           job.title.toLowerCase().includes(q) ||
@@ -61,7 +113,17 @@ export default function JobBrowser({
           ? salaryVal(b) - salaryVal(a)
           : new Date(b.postedAt).getTime() - new Date(a.postedAt).getTime()
       );
-  }, [jobs, query, location, types, remoteOnly, sort]);
+  }, [
+    jobs,
+    query,
+    location,
+    types,
+    levels,
+    datePosted,
+    minSalary,
+    remoteOnly,
+    sort,
+  ]);
 
   return (
     <div>
@@ -155,6 +217,82 @@ export default function JobBrowser({
                 );
               })}
             </div>
+          </div>
+
+          {/* Experience level */}
+          <div className="mt-5">
+            <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+              Experience level
+            </p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {LEVELS.map((l) => {
+                const active = levels.includes(l);
+                return (
+                  <button
+                    key={l}
+                    type="button"
+                    onClick={() => toggleLevel(l)}
+                    aria-pressed={active}
+                    className={`rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${
+                      active
+                        ? "bg-primary text-primary-foreground"
+                        : "border border-border text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    {l}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Date posted */}
+          <div className="mt-5">
+            <label
+              htmlFor="date-posted"
+              className="text-xs font-medium uppercase tracking-wide text-muted-foreground"
+            >
+              Date posted
+            </label>
+            <select
+              id="date-posted"
+              value={datePosted}
+              onChange={(e) => setDatePosted(e.target.value as DateFilter)}
+              className="mt-2 w-full rounded-lg border border-border bg-card px-3 py-2 text-sm outline-none"
+            >
+              {DATE_OPTIONS.map((o) => (
+                <option key={o.value} value={o.value}>
+                  {o.label}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {/* Minimum salary */}
+          <div className="mt-5">
+            <label
+              htmlFor="min-salary"
+              className="text-xs font-medium uppercase tracking-wide text-muted-foreground"
+            >
+              Minimum salary
+            </label>
+            <select
+              id="min-salary"
+              value={minSalary}
+              onChange={(e) => setMinSalary(Number(e.target.value))}
+              className="mt-2 w-full rounded-lg border border-border bg-card px-3 py-2 text-sm outline-none"
+            >
+              {SALARY_OPTIONS.map((o) => (
+                <option key={o.value} value={o.value}>
+                  {o.label}
+                </option>
+              ))}
+            </select>
+            {minSalary > 0 && (
+              <p className="mt-1.5 text-xs text-muted-foreground">
+                Hides roles with undisclosed pay.
+              </p>
+            )}
           </div>
 
           <div className="mt-5">
