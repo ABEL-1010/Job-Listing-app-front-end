@@ -13,11 +13,14 @@ import {
 import {
   jobs,
   getJob,
+  getCompanyJobs,
+  getSimilarJobs,
   formatSalary,
   relativeTime,
   parseDate,
   type Job,
 } from "@/app/lib/jobs";
+import JobCard from "@/app/components/JobCard";
 
 const typeStyles: Record<Job["type"], string> = {
   "Full-time":
@@ -65,6 +68,8 @@ export default async function JobDetailPage({
   if (!job) notFound();
 
   const salary = formatSalary(job);
+  const companyJobs = getCompanyJobs(job);
+  const similar = getSimilarJobs(job);
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
@@ -203,6 +208,35 @@ export default async function JobDetailPage({
           </div>
         </aside>
       </div>
+
+      {/* ---- More roles at this company ---- */}
+      {companyJobs.length > 0 && (
+        <section className="mt-14">
+          <h2 className="text-xl font-semibold tracking-tight">
+            More roles at {job.company}
+          </h2>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            {companyJobs.map((j) => (
+              <JobCard key={j.id} job={j} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* ---- Similar roles elsewhere ---- */}
+      {similar.length > 0 && (
+        <section className="mt-12">
+          <h2 className="text-xl font-semibold tracking-tight">Similar roles</h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Matched on skills, employment type, and location.
+          </p>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            {similar.map((j) => (
+              <JobCard key={j.id} job={j} />
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }
