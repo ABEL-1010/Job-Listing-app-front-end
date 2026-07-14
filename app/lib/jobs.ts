@@ -2,8 +2,9 @@
 // When we wire up Postgres/Prisma, `getJobs`/`getJob` become DB queries and the
 // pages/components below won't need to change.
 
-export type JobType = "Full-time" | "Part-time" | "Contract" | "Internship";
-export type ExperienceLevel = "Junior" | "Mid" | "Senior";
+import type { JobType, ExperienceLevel } from "./job-options";
+
+export type { JobType, ExperienceLevel };
 
 export interface Job {
   id: string;
@@ -170,6 +171,24 @@ export const CATEGORIES = [
 
 export function getJob(id: string): Job | undefined {
   return jobs.find((job) => job.id === id);
+}
+
+export type NewJobInput = Omit<Job, "id" | "postedAt">;
+
+/** Adds a posting to the in-memory store and returns it.
+ *  NOTE: this lives in process memory, so it resets on server restart and is
+ *  not shared across instances. This is the exact seam where a Prisma
+ *  `prisma.job.create()` call replaces it once Postgres is wired up. */
+export function addJob(input: NewJobInput): Job {
+  const nextId =
+    Math.max(0, ...jobs.map((j) => Number(j.id) || 0)) + 1;
+  const job: Job = {
+    ...input,
+    id: String(nextId),
+    postedAt: daysAgo(0),
+  };
+  jobs.unshift(job);
+  return job;
 }
 
 /** Other open roles at the same company (newest first). */
