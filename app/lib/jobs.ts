@@ -40,7 +40,7 @@ export const jobs: Job[] = [
     description:
       "Build delightful, accessible interfaces with React and TypeScript. You'll own features end to end and mentor other engineers on the frontend team.",
     tags: ["React", "TypeScript", "Next.js"],
-    postedAt: "2026-06-28",
+    postedAt: daysAgo(3),
   },
   {
     id: "2",
@@ -54,7 +54,7 @@ export const jobs: Job[] = [
     description:
       "Shape the look and feel of our product from research through high-fidelity design. Partner closely with engineering to ship polished experiences.",
     tags: ["Figma", "UX", "Design Systems"],
-    postedAt: "2026-06-30",
+    postedAt: daysAgo(1),
   },
   {
     id: "3",
@@ -68,7 +68,7 @@ export const jobs: Job[] = [
     description:
       "Design and scale the services that power our analytics platform. Strong fundamentals in distributed systems and databases expected.",
     tags: ["Go", "Postgres", "gRPC"],
-    postedAt: "2026-06-25",
+    postedAt: daysAgo(6),
   },
   {
     id: "4",
@@ -82,7 +82,7 @@ export const jobs: Job[] = [
     description:
       "Support campaigns across social, email, and content. A great role for a student looking to learn modern growth marketing hands-on.",
     tags: ["Content", "Social", "Analytics"],
-    postedAt: "2026-07-01",
+    postedAt: daysAgo(0),
   },
   {
     id: "5",
@@ -96,7 +96,7 @@ export const jobs: Job[] = [
     description:
       "Own our CI/CD pipelines and Kubernetes infrastructure. 6-month contract with strong potential to convert to full-time.",
     tags: ["Kubernetes", "AWS", "Terraform"],
-    postedAt: "2026-06-20",
+    postedAt: daysAgo(11),
   },
   {
     id: "6",
@@ -110,7 +110,7 @@ export const jobs: Job[] = [
     description:
       "Turn raw product data into insights that drive decisions. SQL fluency and a knack for clear storytelling with data required.",
     tags: ["SQL", "Python", "Tableau"],
-    postedAt: "2026-06-29",
+    postedAt: daysAgo(2),
   },
 ];
 
