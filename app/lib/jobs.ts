@@ -3,6 +3,7 @@
 // pages/components below won't need to change.
 
 export type JobType = "Full-time" | "Part-time" | "Contract" | "Internship";
+export type ExperienceLevel = "Junior" | "Mid" | "Senior";
 
 export interface Job {
   id: string;
@@ -11,6 +12,7 @@ export interface Job {
   location: string;
   remote: boolean;
   type: JobType;
+  level: ExperienceLevel;
   salaryMin: number | null;
   salaryMax: number | null;
   description: string;
@@ -38,6 +40,7 @@ export const jobs: Job[] = [
     location: "San Francisco, CA",
     remote: true,
     type: "Full-time",
+    level: "Senior",
     salaryMin: 150000,
     salaryMax: 190000,
     description:
@@ -52,6 +55,7 @@ export const jobs: Job[] = [
     location: "Remote",
     remote: true,
     type: "Full-time",
+    level: "Mid",
     salaryMin: 110000,
     salaryMax: 140000,
     description:
@@ -66,6 +70,7 @@ export const jobs: Job[] = [
     location: "Austin, TX",
     remote: false,
     type: "Full-time",
+    level: "Senior",
     salaryMin: 130000,
     salaryMax: 170000,
     description:
@@ -80,6 +85,7 @@ export const jobs: Job[] = [
     location: "New York, NY",
     remote: false,
     type: "Internship",
+    level: "Junior",
     salaryMin: null,
     salaryMax: null,
     description:
@@ -94,6 +100,7 @@ export const jobs: Job[] = [
     location: "Remote",
     remote: true,
     type: "Contract",
+    level: "Mid",
     salaryMin: 90,
     salaryMax: 130,
     description:
@@ -108,6 +115,7 @@ export const jobs: Job[] = [
     location: "San Francisco, CA",
     remote: true,
     type: "Part-time",
+    level: "Junior",
     salaryMin: 60000,
     salaryMax: 80000,
     description:
@@ -207,13 +215,28 @@ export function parseDate(iso: string): Date {
   return new Date(iso.includes("T") ? iso : `${iso}T00:00:00`);
 }
 
-/** e.g. "2 days ago" — compares local calendar days, so it never drifts. */
-export function relativeTime(iso: string): string {
+/** Whole local calendar days between `iso` and today. */
+export function daysSince(iso: string): number {
   const startOfDay = (d: Date) =>
     new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
-  const days = Math.round(
+  return Math.round(
     (startOfDay(new Date()) - startOfDay(parseDate(iso))) / 86_400_000
   );
+}
+
+const HOURS_PER_YEAR = 2080;
+
+/** Contract pay is quoted hourly, everything else annually. Normalize to a
+ *  yearly figure so salary filtering/sorting compares like with like. */
+export function annualSalary(job: Job): { min: number; max: number } | null {
+  if (job.salaryMin == null || job.salaryMax == null) return null;
+  const factor = job.type === "Contract" ? HOURS_PER_YEAR : 1;
+  return { min: job.salaryMin * factor, max: job.salaryMax * factor };
+}
+
+/** e.g. "2 days ago" — compares local calendar days, so it never drifts. */
+export function relativeTime(iso: string): string {
+  const days = daysSince(iso);
   if (days <= 0) return "Today";
   if (days === 1) return "Yesterday";
   if (days < 7) return `${days} days ago`;
