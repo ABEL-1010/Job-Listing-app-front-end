@@ -1,12 +1,4 @@
 import Link from "next/link";
-import {
-  MapPin,
-  Globe,
-  Banknote,
-  Building2,
-  Clock,
-  ArrowRight,
-} from "lucide-react";
 import { type Job, formatSalary, relativeTime } from "@/app/lib/jobs";
 
 const typeStyles: Record<Job["type"], string> = {
@@ -26,82 +18,61 @@ export default function JobCard({ job }: { job: Job }) {
   return (
     <Link
       href={`/jobs/${job.id}`}
-      className="group flex flex-col rounded-2xl border border-border bg-card p-5 transition-all hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5"
+      className="group flex gap-4 rounded-xl border border-border bg-card p-4 transition-all hover:border-primary/40 hover:shadow-md"
     >
-      {/* Header: avatar + title/company + type badge */}
-      <div className="flex items-start gap-3">
-        <span
-          aria-hidden
-          className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-primary/10 text-lg font-semibold text-primary"
-        >
-          {job.company.charAt(0)}
-        </span>
+      <span
+        aria-hidden
+        className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-primary/10 text-lg font-semibold text-primary"
+      >
+        {job.company.charAt(0)}
+      </span>
 
-        <div className="min-w-0 flex-1">
-          <div className="flex items-start justify-between gap-3">
-            <div className="min-w-0">
-              <h3 className="truncate text-base font-semibold tracking-tight text-foreground transition-colors group-hover:text-primary">
-                {job.title}
-              </h3>
-              <p className="mt-0.5 flex items-center gap-1.5 text-sm text-muted-foreground">
-                <Building2 className="h-3.5 w-3.5 shrink-0" aria-hidden />
-                <span className="truncate">{job.company}</span>
-              </p>
-            </div>
-            <span
-              className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset ${typeStyles[job.type]}`}
-            >
-              {job.type}
-            </span>
+      <div className="min-w-0 flex-1">
+        {/* Title + type */}
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <h3 className="truncate font-semibold tracking-tight text-foreground transition-colors group-hover:text-primary">
+              {job.title}
+            </h3>
+            <p className="mt-0.5 truncate text-sm text-muted-foreground">
+              {job.company}
+            </p>
           </div>
-        </div>
-      </div>
-
-      {/* Description */}
-      <p className="mt-4 line-clamp-2 text-sm leading-6 text-muted-foreground">
-        {job.description}
-      </p>
-
-      {/* Detail chips */}
-      <div className="mt-4 flex flex-wrap gap-2">
-        <span className="inline-flex items-center gap-1.5 rounded-lg bg-secondary px-2.5 py-1 text-xs text-muted-foreground">
-          <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden />
-          {job.location}
-        </span>
-        {job.remote && (
-          <span className="inline-flex items-center gap-1.5 rounded-lg bg-secondary px-2.5 py-1 text-xs text-muted-foreground">
-            <Globe className="h-3.5 w-3.5 shrink-0" aria-hidden />
-            Remote
-          </span>
-        )}
-        <span className="inline-flex items-center gap-1.5 rounded-lg bg-secondary px-2.5 py-1 text-xs font-medium text-foreground">
-          <Banknote className="h-3.5 w-3.5 shrink-0" aria-hidden />
-          {salary ?? "Undisclosed"}
-        </span>
-      </div>
-
-      {/* Skill tags */}
-      <div className="mt-3 flex flex-wrap gap-1.5">
-        {job.tags.map((tag) => (
           <span
-            key={tag}
-            className="rounded-md border border-border px-2 py-0.5 text-xs text-muted-foreground"
+            className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset ${typeStyles[job.type]}`}
           >
-            {tag}
+            {job.type}
           </span>
-        ))}
-      </div>
+        </div>
 
-      {/* Footer */}
-      <div className="mt-4 flex items-center justify-between border-t border-border pt-3">
-        <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
-          <Clock className="h-3.5 w-3.5 shrink-0" aria-hidden />
-          {relativeTime(job.postedAt)}
-        </span>
-        <span className="inline-flex items-center gap-1 text-sm font-medium text-primary">
-          View details
-          <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-        </span>
+        {/* Meta line */}
+        <p className="mt-2 truncate text-sm text-muted-foreground">
+          {job.location}
+          {job.remote && <> · Remote</>}
+          {salary && (
+            <>
+              {" · "}
+              <span className="font-medium text-foreground">{salary}</span>
+            </>
+          )}
+        </p>
+
+        {/* Tags + posted */}
+        <div className="mt-3 flex items-center justify-between gap-3">
+          <div className="flex min-w-0 flex-wrap gap-1.5">
+            {job.tags.map((tag) => (
+              <span
+                key={tag}
+                className="rounded-md border border-border px-2 py-0.5 text-xs text-muted-foreground"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+          <span className="shrink-0 text-xs text-muted-foreground">
+            {relativeTime(job.postedAt)}
+          </span>
+        </div>
       </div>
     </Link>
   );
