@@ -18,6 +18,15 @@ export interface Job {
   postedAt: string; // ISO date string
 }
 
+/** ISO date (YYYY-MM-DD) for N days before today.
+ *  Mock postings are dated relative to now so "Latest jobs" always reads as
+ *  fresh. Once these come from Postgres, real `postedAt` values replace this. */
+function daysAgo(n: number): string {
+  const d = new Date();
+  d.setDate(d.getDate() - n);
+  return d.toISOString().slice(0, 10);
+}
+
 export const jobs: Job[] = [
   {
     id: "1",
