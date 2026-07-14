@@ -164,6 +164,34 @@ export function getJob(id: string): Job | undefined {
   return jobs.find((job) => job.id === id);
 }
 
+/** Other open roles at the same company (newest first). */
+export function getCompanyJobs(job: Job, limit = 4): Job[] {
+  return getJobs()
+    .filter((j) => j.id !== job.id && j.company === job.company)
+    .slice(0, limit);
+}
+
+/** Roles at *other* companies, ranked by how much they resemble `job`.
+ *  Shared skills weigh most, then employment type, then location/remote. */
+export function getSimilarJobs(job: Job, limit = 4): Job[] {
+  const score = (j: Job) => {
+    let s = j.tags.filter((t) => job.tags.includes(t)).length * 3;
+    if (j.type === job.type) s += 2;
+    if (j.location === job.location) s += 1;
+    if (j.remote === job.remote) s += 1;
+    return s;
+  };
+
+  return getJobs()
+    .filter((j) => j.id !== job.id && j.company !== job.company)
+    .sort(
+      (a, b) =>
+        score(b) - score(a) ||
+        parseDate(b.postedAt).getTime() - parseDate(a.postedAt).getTime()
+    )
+    .slice(0, limit);
+}
+
 /** Formats a salary range for display, handling hourly (contract) vs annual. */
 export function formatSalary(job: Job): string | null {
   if (job.salaryMin == null || job.salaryMax == null) return null;
