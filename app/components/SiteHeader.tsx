@@ -29,7 +29,7 @@ export default function SiteHeader() {
           : "border-b border-border bg-background/80 backdrop-blur"
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
         <Link
           href="/"
           className="flex items-center gap-2 font-semibold tracking-tight text-foreground"
