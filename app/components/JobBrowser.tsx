@@ -311,7 +311,7 @@ export default function JobBrowser({
         {/* Results */}
         <div>
           <div className="flex items-center justify-between gap-4">
-            <p className="text-sm text-muted-foreground">
+            <p aria-live="polite" className="text-sm text-muted-foreground">
               {results.length} {results.length === 1 ? "job" : "jobs"}
             </p>
             <label className="flex items-center gap-2 text-sm">
