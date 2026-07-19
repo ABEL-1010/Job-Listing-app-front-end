@@ -218,7 +218,7 @@ export default function Home() {
       {/* ---- Latest jobs ---- */}
       <section
         id="latest-jobs"
-        className="mx-auto max-w-5xl scroll-mt-20 px-4 py-8 sm:px-6"
+        className="mx-auto max-w-7xl scroll-mt-20 px-4 py-8 sm:px-6"
       >
         <div className="flex items-end justify-between gap-4">
           <div>
@@ -245,7 +245,7 @@ export default function Home() {
       </section>
 
       {/* ---- Companies hiring now ---- */}
-      <section className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
+      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
         <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
           Companies hiring now
         </h2>
@@ -273,7 +273,7 @@ export default function Home() {
       </section>
 
       {/* ---- Features ---- */}
-      <section className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
+      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
             More than a job board — your career partner
@@ -297,7 +297,7 @@ export default function Home() {
       </section>
 
       {/* ---- Testimonials ---- */}
-      <section className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
+      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
             Success stories from our community
@@ -333,7 +333,7 @@ export default function Home() {
       </section>
 
       {/* ---- CTA ---- */}
-      <section className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
+      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
         <div className="rounded-3xl bg-primary px-6 py-10 text-center text-primary-foreground">
           <h2 className="mx-auto max-w-2xl text-2xl font-semibold tracking-tight sm:text-3xl">
             Join 3M+ professionals and find the job that&apos;s made for you
