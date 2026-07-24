@@ -4,7 +4,7 @@ import { z } from "zod";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { JOB_TYPES, JOB_LEVELS } from "./job-options";
-import { addJob } from "./jobs";
+import { addJob } from "./job-queries";
 
 // Not exported: a "use server" module may only export async functions.
 const jobSchema = z
@@ -110,7 +110,7 @@ export async function createJob(
     };
   }
 
-  const job = addJob(parsed.data);
+  const job = await addJob(parsed.data);
 
   // The listing pages are statically rendered — refresh them so the new job shows.
   revalidatePath("/");

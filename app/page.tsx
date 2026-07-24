@@ -11,7 +11,8 @@ import {
   GraduationCap,
   Quote,
 } from "lucide-react";
-import { getJobs, getCompanies, CATEGORIES } from "@/app/lib/jobs";
+import { CATEGORIES } from "@/app/lib/jobs";
+import { getJobs, getCompanies } from "@/app/lib/job-queries";
 import JobCard from "@/app/components/JobCard";
 import SiteFooter from "@/app/components/SiteFooter";
 
