@@ -92,10 +92,10 @@ const TESTIMONIALS = [
   },
 ];
 
-export default function Home() {
-  const jobs = getJobs();
+export default async function Home() {
+  const jobs = await getJobs();
   const latest = jobs.slice(0, 6);
-  const companies = getCompanies();
+  const companies = await getCompanies();
   const locations = [
     "All locations",
     ...Array.from(new Set(jobs.map((j) => j.location))),

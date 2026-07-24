@@ -10,16 +10,12 @@ import {
   Building2,
   Share2,
 } from "lucide-react";
+import { formatSalary, relativeTime, parseDate, type Job } from "@/app/lib/jobs";
 import {
-  jobs,
   getJob,
   getCompanyJobs,
   getSimilarJobs,
-  formatSalary,
-  relativeTime,
-  parseDate,
-  type Job,
-} from "@/app/lib/jobs";
+} from "@/app/lib/job-queries";
 import JobCard from "@/app/components/JobCard";
 
 const typeStyles: Record<Job["type"], string> = {
@@ -31,18 +27,13 @@ const typeStyles: Record<Job["type"], string> = {
     "bg-violet-50 text-violet-700 dark:bg-violet-950 dark:text-violet-300",
 };
 
-// Prerender a static page for every job.
-export function generateStaticParams() {
-  return jobs.map((job) => ({ id: job.id }));
-}
-
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ id: string }>;
 }): Promise<Metadata> {
   const { id } = await params;
-  const job = getJob(id);
+  const job = await getJob(id);
   if (!job) return { title: "Job not found — JobBoard" };
   return {
     title: `${job.title} · ${job.company} — JobBoard`,
@@ -64,12 +55,12 @@ export default async function JobDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const job = getJob(id);
+  const job = await getJob(id);
   if (!job) notFound();
 
   const salary = formatSalary(job);
-  const companyJobs = getCompanyJobs(job);
-  const similar = getSimilarJobs(job);
+  const companyJobs = await getCompanyJobs(job);
+  const similar = await getSimilarJobs(job);
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">

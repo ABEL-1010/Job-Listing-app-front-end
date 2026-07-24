@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getJobs } from "@/app/lib/jobs";
+import { getJobs } from "@/app/lib/job-queries";
 import JobBrowser from "@/app/components/JobBrowser";
 
 export const metadata: Metadata = {
@@ -7,8 +7,8 @@ export const metadata: Metadata = {
   description: "Search and filter open roles.",
 };
 
-export default function JobsPage() {
-  const jobs = getJobs();
+export default async function JobsPage() {
+  const jobs = await getJobs();
   const locations = [
     "All locations",
     ...Array.from(new Set(jobs.map((j) => j.location))),
