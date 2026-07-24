@@ -7,6 +7,9 @@ export const metadata: Metadata = {
   description: "Search and filter open roles.",
 };
 
+// Always reflect the current database (new postings appear immediately).
+export const dynamic = "force-dynamic";
+
 export default async function JobsPage() {
   const jobs = await getJobs();
   const locations = [

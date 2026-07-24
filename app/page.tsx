@@ -14,6 +14,9 @@ import {
 import { CATEGORIES } from "@/app/lib/jobs";
 import { getJobs, getCompanies } from "@/app/lib/job-queries";
 import JobCard from "@/app/components/JobCard";
+
+// Always reflect the current database (latest jobs stay fresh).
+export const dynamic = "force-dynamic";
 import SiteFooter from "@/app/components/SiteFooter";
 
 // Floating portraits shown in the hero (from /public). Named ones get a caption
