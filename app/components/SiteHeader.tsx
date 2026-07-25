@@ -5,6 +5,7 @@ import { Briefcase } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import ThemeToggle from "./ThemeToggle";
+import HeaderAuth from "./HeaderAuth";
 
 export default function SiteHeader() {
   const pathname = usePathname();
@@ -56,6 +57,7 @@ export default function SiteHeader() {
           >
             Post a job
           </Link>
+          <HeaderAuth />
           <ThemeToggle />
         </nav>
       </div>
