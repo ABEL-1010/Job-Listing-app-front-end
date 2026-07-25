@@ -35,6 +35,7 @@ export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
   const router = useRouter();
   const isSignup = mode === "signup";
 
+  const [role, setRole] = useState<Role>("seeker");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -47,7 +48,7 @@ export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
     setPending(true);
 
     const result = isSignup
-      ? await signUp.email({ name, email, password })
+      ? await signUp.email({ name, email, password, role })
       : await signIn.email({ email, password });
 
     if (result.error) {
@@ -67,6 +68,41 @@ export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
         <p className="rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive">
           {error}
         </p>
+      )}
+
+      {isSignup && (
+        <div>
+          <span className="block text-sm font-medium">I want to…</span>
+          <div className="mt-1.5 grid grid-cols-2 gap-2">
+            {ROLE_OPTIONS.map((opt) => {
+              const active = role === opt.value;
+              const Icon = opt.icon;
+              return (
+                <button
+                  key={opt.value}
+                  type="button"
+                  onClick={() => setRole(opt.value)}
+                  aria-pressed={active}
+                  className={`rounded-xl border p-3 text-left transition-colors ${
+                    active
+                      ? "border-primary bg-primary/5 ring-2 ring-primary/25"
+                      : "border-border hover:border-foreground/20"
+                  }`}
+                >
+                  <Icon
+                    className={`h-5 w-5 ${active ? "text-primary" : "text-muted-foreground"}`}
+                  />
+                  <span className="mt-2 block text-sm font-medium">
+                    {opt.label}
+                  </span>
+                  <span className="block text-xs text-muted-foreground">
+                    {opt.desc}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
       )}
 
       {isSignup && (
