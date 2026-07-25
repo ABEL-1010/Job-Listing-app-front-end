@@ -3,8 +3,30 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { Loader2 } from "lucide-react";
+import { Loader2, Search, Briefcase } from "lucide-react";
 import { signIn, signUp } from "@/app/lib/auth-client";
+
+type Role = "seeker" | "poster";
+
+const ROLE_OPTIONS: {
+  value: Role;
+  label: string;
+  desc: string;
+  icon: typeof Search;
+}[] = [
+  {
+    value: "seeker",
+    label: "Find a job",
+    desc: "Browse and apply to roles",
+    icon: Search,
+  },
+  {
+    value: "poster",
+    label: "Hire talent",
+    desc: "Post and manage job listings",
+    icon: Briefcase,
+  },
+];
 
 const inputClass =
   "w-full rounded-lg border border-border bg-card px-3 py-2 text-sm outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/25";
