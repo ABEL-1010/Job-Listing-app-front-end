@@ -4,7 +4,7 @@ import { Briefcase, ArrowRight } from "lucide-react";
 export default function EmployerCTA() {
   return (
     <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-      <div className="flex flex-col items-start gap-6 overflow-hidden rounded-3xl border border-amber-400/30 bg-gradient-to-br from-amber-100 to-amber-50 p-8 dark:border-amber-500/20 dark:from-amber-500/10 dark:to-transparent sm:flex-row sm:items-center sm:justify-between sm:p-10">
+      <div className="flex flex-col items-start gap-6 overflow-hidden rounded-3xl border border-amber-400/30 bg-linear-to-br from-amber-100 to-amber-50 p-8 dark:border-amber-500/20 dark:from-amber-500/10 dark:to-transparent sm:flex-row sm:items-center sm:justify-between sm:p-10">
         <div className="flex items-start gap-4">
           <span className="hidden h-12 w-12 shrink-0 place-items-center rounded-xl bg-amber-500 text-white sm:grid">
             <Briefcase className="h-6 w-6" />
