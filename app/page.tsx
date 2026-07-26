@@ -1,9 +1,9 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Search, MapPin, ArrowRight, Sparkles, Quote } from "lucide-react";
+import { Search, MapPin, Sparkles, Quote } from "lucide-react";
 import { CATEGORIES } from "@/app/lib/jobs";
 import { getJobs, getCompanies } from "@/app/lib/job-queries";
-import JobCard from "@/app/components/JobCard";
+import Resources from "@/app/components/Resources";
 import StatsBar from "@/app/components/StatsBar";
 import JobCategories from "@/app/components/JobCategories";
 import HowItWorks from "@/app/components/HowItWorks";
@@ -64,7 +64,6 @@ const TESTIMONIALS = [
 
 export default async function Home() {
   const jobs = await getJobs();
-  const latest = jobs.slice(0, 6);
   const companies = await getCompanies();
   const locations = [
     "All locations",
@@ -192,34 +191,8 @@ export default async function Home() {
       {/* ---- Browse by category ---- */}
       <JobCategories />
 
-      {/* ---- Latest jobs ---- */}
-      <section
-        id="latest-jobs"
-        className="mx-auto max-w-7xl scroll-mt-20 px-4 py-8 sm:px-6"
-      >
-        <div className="flex items-end justify-between gap-4">
-          <div>
-            <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-              Latest jobs
-            </h2>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Fresh openings from teams hiring right now.
-            </p>
-          </div>
-          <Link
-            href="/jobs"
-            className="hidden shrink-0 items-center gap-1 text-sm font-medium text-primary hover:underline sm:inline-flex"
-          >
-            View all jobs <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-
-        <div className="mt-6 grid gap-4 sm:grid-cols-2">
-          {latest.map((job) => (
-            <JobCard key={job.id} job={job} />
-          ))}
-        </div>
-      </section>
+      {/* ---- Resources ---- */}
+      <Resources />
 
       {/* ---- How it works ---- */}
       <HowItWorks />
