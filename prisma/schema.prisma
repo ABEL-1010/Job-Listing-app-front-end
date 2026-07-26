@@ -92,3 +92,13 @@ model Verification {
   @@index([identifier])
   @@map("verification")
 }
+
+// Email / Telegram job-alert subscriptions from the landing page.
+model JobAlert {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  telegram  String?
+  createdAt DateTime @default(now())
+
+  @@map("job_alert")
+}
