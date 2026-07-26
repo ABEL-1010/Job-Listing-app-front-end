@@ -1,23 +1,18 @@
 import Link from "next/link";
 import Image from "next/image";
-import {
-  Search,
-  MapPin,
-  ArrowRight,
-  Sparkles,
-  BellRing,
-  FileText,
-  Globe,
-  GraduationCap,
-  Quote,
-} from "lucide-react";
+import { Search, MapPin, ArrowRight, Sparkles, Quote } from "lucide-react";
 import { CATEGORIES } from "@/app/lib/jobs";
 import { getJobs, getCompanies } from "@/app/lib/job-queries";
 import JobCard from "@/app/components/JobCard";
+import StatsBar from "@/app/components/StatsBar";
+import JobCategories from "@/app/components/JobCategories";
+import HowItWorks from "@/app/components/HowItWorks";
+import EmployerCTA from "@/app/components/EmployerCTA";
+import JobAlerts from "@/app/components/JobAlerts";
+import SiteFooter from "@/app/components/SiteFooter";
 
 // Always reflect the current database (latest jobs stay fresh).
 export const dynamic = "force-dynamic";
-import SiteFooter from "@/app/components/SiteFooter";
 
 // Floating portraits shown in the hero (from /public). Named ones get a caption
 // pill; the others are decorative. Positioned only on large screens.
@@ -49,34 +44,6 @@ const HERO_PEOPLE = [
     title: "",
     size: 128,
     position: "right-[11%] bottom-[12%]",
-  },
-];
-
-const FEATURES = [
-  {
-    icon: Sparkles,
-    title: "Personalized AI matches",
-    desc: "Get roles ranked to your skills and experience — not just any listing.",
-  },
-  {
-    icon: BellRing,
-    title: "Smart job alerts",
-    desc: "Be the first to know when a role that fits you goes live.",
-  },
-  {
-    icon: FileText,
-    title: "Profile & CV builder",
-    desc: "Build a standout profile and export a polished CV in minutes.",
-  },
-  {
-    icon: Globe,
-    title: "Access to global jobs",
-    desc: "Discover remote and on-site opportunities from teams worldwide.",
-  },
-  {
-    icon: GraduationCap,
-    title: "Learning hub",
-    desc: "Close skill gaps with curated pathways and grow your career.",
   },
 ];
 
@@ -219,6 +186,12 @@ export default async function Home() {
         </div>
       </section>
 
+      {/* ---- Stats / trust bar ---- */}
+      <StatsBar activeJobs={jobs.length} companies={companies.length} />
+
+      {/* ---- Browse by category ---- */}
+      <JobCategories />
+
       {/* ---- Latest jobs ---- */}
       <section
         id="latest-jobs"
@@ -248,6 +221,9 @@ export default async function Home() {
         </div>
       </section>
 
+      {/* ---- How it works ---- */}
+      <HowItWorks />
+
       {/* ---- Companies hiring now ---- */}
       <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
         <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
@@ -276,29 +252,8 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* ---- Features ---- */}
-      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-        <div className="mx-auto max-w-2xl text-center">
-          <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-            More than a job board — your career partner
-          </h2>
-          <p className="mt-3 text-muted-foreground">
-            Precise job matches, skill growth, transparent feedback, and trusted
-            opportunities worldwide.
-          </p>
-        </div>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {FEATURES.map(({ icon: Icon, title, desc }) => (
-            <div key={title} className="rounded-xl border border-border bg-card p-5">
-              <span className="grid h-10 w-10 place-items-center rounded-lg bg-accent/15 text-accent-foreground dark:text-accent">
-                <Icon className="h-5 w-5" />
-              </span>
-              <h3 className="mt-4 font-semibold">{title}</h3>
-              <p className="mt-1 text-sm text-muted-foreground">{desc}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+      {/* ---- Employer CTA ---- */}
+      <EmployerCTA />
 
       {/* ---- Testimonials ---- */}
       <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
@@ -336,20 +291,8 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* ---- CTA ---- */}
-      <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-        <div className="rounded-3xl bg-primary px-6 py-10 text-center text-primary-foreground">
-          <h2 className="mx-auto max-w-2xl text-2xl font-semibold tracking-tight sm:text-3xl">
-            Join 3M+ professionals and find the job that&apos;s made for you
-          </h2>
-          <Link
-            href="/jobs/new"
-            className="mt-6 inline-flex items-center gap-1 rounded-full bg-background px-6 py-3 text-sm font-medium text-foreground transition-transform hover:scale-[1.02]"
-          >
-            Create account <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-      </section>
+      {/* ---- Job alerts signup ---- */}
+      <JobAlerts />
 
       <SiteFooter />
     </div>
