@@ -5,7 +5,6 @@ import { CATEGORIES } from "@/app/lib/jobs";
 import { getJobs, getCompanies } from "@/app/lib/job-queries";
 import Resources from "@/app/components/Resources";
 import StatsBar from "@/app/components/StatsBar";
-import JobCategories from "@/app/components/JobCategories";
 import HowItWorks from "@/app/components/HowItWorks";
 import EmployerCTA from "@/app/components/EmployerCTA";
 import JobAlerts from "@/app/components/JobAlerts";
@@ -187,9 +186,6 @@ export default async function Home() {
 
       {/* ---- Stats / trust bar ---- */}
       <StatsBar activeJobs={jobs.length} companies={companies.length} />
-
-      {/* ---- Browse by category ---- */}
-      <JobCategories />
 
       {/* ---- Resources ---- */}
       <Resources />
